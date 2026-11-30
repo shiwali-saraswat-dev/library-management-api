@@ -2,6 +2,7 @@
 
 A RESTful Laravel API for managing a library's catalog, members and borrowings. It is a small portfolio project that focuses on clean REST design: consistent responses, authentication and permissions, pagination, caching, rate limiting and safe transactions.
 
+![Release](https://img.shields.io/github/v/release/shiwali-saraswat-dev/library-management-api?label=release&color=blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
@@ -21,6 +22,8 @@ A RESTful Laravel API for managing a library's catalog, members and borrowings. 
 
 ## Status
 
+**Current release: [v1.0.0](https://github.com/shiwali-saraswat-dev/library-management-api/releases/tag/v1.0.0).** All v1 modules are complete. The next release, v2.0.0, adds no new features and focuses on automated test coverage (see the [roadmap](#roadmap)).
+
 | Module | Status |
 |---|---|
 | Auth (register, login, refresh, logout) | ✅ Done |
@@ -28,9 +31,7 @@ A RESTful Laravel API for managing a library's catalog, members and borrowings. 
 | Books | ✅ Done |
 | Authors | ✅ Done |
 | Members | ✅ Done |
-| Borrowings (borrow / return) | 🚧 Planned next |
-
-See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) for scope, data model and milestones.
+| Borrowings (borrow / return) | ✅ Done |
 
 ## Tech stack
 
@@ -110,7 +111,7 @@ Base path: `/api/v1`. Every endpoint except register and login needs `Authorizat
 | Categories | same pattern on `/categories` |
 | Authors | same pattern on `/authors` |
 | Members | same pattern on `/members` |
-| Borrowings | `POST /borrowings` · `PATCH /borrowings/{id}/return` · `GET /borrowings` *(planned)* |
+| Borrowings | `POST /borrowings` · `PATCH /borrowings/{id}/return` · `GET /borrowings` |
 
 The full, always-current list lives in the Swagger UI and the Postman collection (see [API documentation](#api-documentation)).
 
@@ -129,7 +130,7 @@ Permissions are named `<resource>.<action>` (for example `author.update`) and ch
 | Categories | Full | Everything except force delete | Create, edit, soft delete, restore | Read only |
 | Books | Full | Everything except force delete | Create, edit, soft delete, restore | Read only |
 | Members | Full | Everything except force delete | Create, edit, soft delete, restore | View and edit **own** profile |
-| Borrowings *(planned)* | Full | Full | Borrow, return, view all | View **own** |
+| Borrowings | Full | Full | Borrow, return, view all | View **own** |
 
 ### Auth
 
@@ -172,7 +173,7 @@ The `trashed` query parameter on list endpoints (`only_deleted`, `with_deleted`)
 
 A member editing their own profile cannot change `is_active`, `membership_number` or roles. Deleting a member who has an active borrowing returns `409`.
 
-### Borrowings *(planned)*
+### Borrowings 
 
 | Endpoint | Permission | Owner | Admin | Librarian | Member |
 |---|---|:-:|:-:|:-:|:-:|
@@ -308,6 +309,7 @@ Mermaid diagrams, rendered natively by GitHub — click through to see the live 
 - [Catalog module flow](docs/diagrams/catalog-module-flow.md) — the shared pattern behind Authors, Categories and Books
 - [Members module flow](docs/diagrams/members-flow.md) — ownership checks, soft delete / restore / force delete
 - [Borrowings module flow](docs/diagrams/borrowings-flow.md) — borrow/return with row-locking
+
 ## Testing
 
 The test suite uses [Pest](https://pestphp.com):
@@ -322,19 +324,19 @@ Current coverage includes:
 - **Request tracing** — the `X-Request-Id` header is echoed consistently in both the response header and the response body
 - **OpenAPI contract** — a generated-spec test that fails if the Auth module's documented contract drifts from the real implementation
 
+Expanding this to every module and role is the focus of v2.0 (see the [roadmap](#roadmap)).
+
 Static analysis runs via [PHPStan](https://phpstan.org) (Larastan rules, level 6):
 
 ```bash
 vendor/bin/phpstan analyse
 ```
-
 ## API documentation
-
 - **Swagger UI:** run `php artisan l5-swagger:generate`, then open `/api/documentation`
 - **Static spec:** a generated copy is committed at [docs/openapi.json](docs/openapi.json), so the API surface can be inspected without running the project
-- **Postman collection:** [docs/postman/library_management_api.postman_collection.json](docs/postman/library_management_api.postman_collection.json)
+- **Postman collection:** [docs/postman/Library Management API.postman_collection.json](docs/postman/Library%20Management%20API.postman_collection.json), with the matching [local environment](docs/postman/Library%20API%20-%20Local.postman_environment.json)
 
-> **Current coverage:** OpenAPI annotations are written for Auth, Books, Categories and Authors. Member endpoints are fully functional and covered in the Postman collection; their `@OA` annotations are still in progress.
+> **Documentation coverage:** OpenAPI annotations cover Auth, Books, Categories and Authors. Member endpoints are covered in the Postman collection, and their OpenAPI annotations are part of the v2.0 roadmap.
 
 | ![Login](docs/images/swagger-login.png) | ![Refresh](docs/images/swagger-refresh.png) |
 |---|---|
@@ -345,13 +347,23 @@ vendor/bin/phpstan analyse
 
 ## Roadmap
 
+### ✅ v1.0.0 (released)
+
 - [x] Auth, Categories, Books, Authors and Members endpoints
 - [x] Borrow and return flow with transaction and row locking
+- [x] Role-based permissions, cursor pagination, HTTP caching and rate limiting
 - [x] Postman collection and environment committed under `docs/postman/`
-- [ ] Permission tests: one test per role and endpoint from the access tables above
-- [ ] Feature test suite and CI
+- [x] OpenAPI docs for Auth, Books, Categories and Authors
 
-**Not planned:** reservations, fines, notifications and a frontend. They were left out on purpose to keep the project focused on core REST design.
+### 🎯 v2.0: test coverage and hardening (no new features)
+
+- [ ] Permission tests: one test per role and endpoint from the access tables above
+- [ ] Feature tests for Books, Categories, Authors and Members
+- [ ] Borrow and return tests, including a concurrency test proving the last copy cannot be handed out twice
+- [ ] OpenAPI annotations and contract tests for Members
+- [ ] Coverage reporting in CI
+
+**Out of scope (by design):** notifications and a frontend. They were left out on purpose to keep the project focused on core REST design.
 
 ## License
 
