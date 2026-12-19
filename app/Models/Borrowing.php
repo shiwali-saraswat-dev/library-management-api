@@ -90,7 +90,11 @@ class Borrowing extends Model
         return $this->belongsTo(User::class, 'returned_to');
     }
 
-    /** Derived, never stored, so it can never go stale: returned | overdue | active. */
+    /**
+     * Derived, never stored, so it can never go stale: returned | overdue | active.
+     *
+     * @return Attribute<string, never>
+     */
     protected function status(): Attribute
     {
         return Attribute::get(fn (): string => match (true) {

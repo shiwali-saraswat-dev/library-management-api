@@ -10,6 +10,10 @@ use Illuminate\Pagination\CursorPaginator;
 
 trait ApiResponseTrait
 {
+    /**
+     * @param  array<string, mixed>  $meta
+     * @param  array<string, string>  $headers
+     */
     protected function success(mixed $data = null, string $message = 'Success',
         int $status = 200, array $meta = [], array $headers = []): JsonResponse
     {
@@ -36,12 +40,26 @@ trait ApiResponseTrait
         return response()->noContent();
     }
 
+    /**
+     * @template TValue
+     *
+     * @param  LengthAwarePaginator<int, TValue>  $p
+     * @param  class-string<JsonResource>  $resource
+     */
     protected function paginated(LengthAwarePaginator $p, string $resource, string $message = 'Success'): JsonResponse
     {
         return response()->json($this->withRequestId($this->paginatedPayload($p, $resource, $message)));
     }
 
-    /** Cache-safe body (no request_id), used by BookController. */
+    /**
+     * Cache-safe body (no request_id), used by BookController.
+     *
+     * @template TValue
+     *
+     * @param  LengthAwarePaginator<int, TValue>  $p
+     * @param  class-string<JsonResource>  $resource
+     * @return array<string, mixed>
+     */
     protected function paginatedPayload(LengthAwarePaginator $p, string $resource, string $message = 'Success'): array
     {
         return [
@@ -62,6 +80,9 @@ trait ApiResponseTrait
         ];
     }
 
+    /**
+     * @param  array<string, list<string>>|null  $errors
+     */
     protected function error(string $message, string $errorCode, int $status = 400, ?array $errors = null): JsonResponse
     {
         return response()->json($this->withRequestId([
@@ -69,6 +90,11 @@ trait ApiResponseTrait
         ]), $status);
     }
 
+    /**
+     * @param  array<string, mixed>  $body
+     * @param  array<string, mixed>  $meta
+     * @return array<string, mixed>
+     */
     protected function withRequestId(array $body, array $meta = []): array
     {
         $body['meta'] = array_merge($body['meta'] ?? [], $meta, [
@@ -82,7 +108,9 @@ trait ApiResponseTrait
      * Cursor-paginated list in the standard envelope:
      * { message, data, meta: { per_page, next_cursor, prev_cursor, has_more, request_id } }.
      *
-     * @param  CursorPaginator<int, \Illuminate\Database\Eloquent\Model>  $paginator
+     * @template TModel of \Illuminate\Database\Eloquent\Model
+     *
+     * @param  CursorPaginator<int, TModel>  $paginator
      * @param  class-string<JsonResource>  $resource
      */
     protected function cursorPaginated(CursorPaginator $paginator, string $resource, string $message = 'Success'): JsonResponse
