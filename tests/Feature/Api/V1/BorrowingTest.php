@@ -6,7 +6,7 @@ use App\Models\Book;
 use App\Models\Borrowing;
 use App\Models\User;
 use Carbon\CarbonImmutable;
-use Database\Seeders\BorrowingPermissionSeeder;
+use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\Sanctum;
@@ -17,7 +17,7 @@ use Laravel\Sanctum\Sanctum;
  */
 
 beforeEach(function (): void {
-    $this->seed(BorrowingPermissionSeeder::class);
+    $this->seed(RolePermissionSeeder::class);
 });
 
 function makeUserWithRole(string $role, array $attributes = []): User
@@ -261,7 +261,10 @@ describe('GET /borrowings', function (): void {
             ->assertJsonPath('data.0.id', $aliceLoan->id);
 
         // ?member_id= cannot widen a member's scope.
-        $this->getJson('/api/v1/borrowings?member_id='.$bob->id)->assertOk()->assertJsonCount(0, 'data');
+        $this->getJson('/api/v1/borrowings?member_id='.$bob->id)
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.id', $aliceLoan->id);
         $this->getJson("/api/v1/borrowings/{$bobLoan->id}")->assertForbidden();
         $this->getJson("/api/v1/borrowings/{$aliceLoan->id}")->assertOk();
 

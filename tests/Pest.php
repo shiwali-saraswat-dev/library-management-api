@@ -86,7 +86,7 @@ function userWithRole(string $role, array $attributes = []): User
 /** An active library member (a user holding the `member` role). */
 function memberUser(array $attributes = []): User
 {
-    return userWithRole('member', ['is_active' => true] + $attributes);
+    return userWithRole('member', $attributes + ['is_active' => true]);
 }
 
 /**

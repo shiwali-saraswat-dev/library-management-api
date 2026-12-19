@@ -69,6 +69,12 @@ function realBorrowingRoutes(): array
     return $routes;
 }
 
+/** @return list<string> response codes as strings (PHP turns "401" array keys into ints) */
+function responseCodes(array $operation): array
+{
+    return array_map('strval', array_keys($operation['responses']));
+}
+
 beforeEach(fn () => configureLibrary());
 
 it('generates a valid spec that contains the Borrowings tag and every shared schema', function (): void {
@@ -110,12 +116,16 @@ it('uses unique operationIds and the Borrowings tag', function (): void {
 
 it('documents the standard error responses on every operation', function (): void {
     foreach (documentedBorrowingOperations() as $key => $operation) {
-        expect(array_keys($operation['responses']))->toContain('401', '429');
+        $codes = responseCodes($operation);
+
+        foreach (['401', '429'] as $code) {
+            expect(in_array($code, $codes, true))->toBeTrue("{$key} is missing a {$code} response");
+        }
     }
 
     $ops = documentedBorrowingOperations();
-    expect(array_keys($ops['POST /borrowings']['responses']))->toContain('201', '403', '409', '422')
-        ->and(array_keys($ops['POST /borrowings/{borrowing}/return']['responses']))->toContain('200', '403', '404', '409');
+    expect(responseCodes($ops['POST /borrowings']))->toContain('201', '403', '409', '422')
+        ->and(responseCodes($ops['POST /borrowings/{borrowing}/return']))->toContain('200', '403', '404', '409');
 });
 
 it('requires the Idempotency-Key header on checkout, and the route enforces the idempotency middleware', function (): void {
@@ -208,5 +218,4 @@ it('returns the ApiError envelope on 403, 409 and 422', function (): void {
     foreach ([$conflict, $invalid, $forbidden] as $response) {
         expect(array_keys($response->json()))->toEqualCanonicalizing($required);
     }
-
 });

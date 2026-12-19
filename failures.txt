@@ -1,0 +1,234 @@
+﻿
+   PASS  Tests\Unit\FineCalculatorTest
+  Γ£ô it calculates the fine in integer minor units with dataset "returned before the due date"                            0.03s  
+  Γ£ô it calculates the fine in integer minor units with dataset "returned on the due date"
+  Γ£ô it calculates the fine in integer minor units with dataset "one calendar day late"
+  Γ£ô it calculates the fine in integer minor units with dataset "three days late"
+  Γ£ô it calculates the fine in integer minor units with dataset "capped at the maximum"
+  Γ£ô it calculates the fine in integer minor units with dataset "inside the grace period"
+  Γ£ô it calculates the fine in integer minor units with dataset "first day beyond the grace period"
+  Γ£ô it is absolute, so running it twice never double-counts
+  Γ£ô it counts whole calendar days overdue
+
+   PASS  Tests\Feature\Api\V1\AuthTest
+  Γ£ô POST /auth/register ΓåÆ it creates a member and returns the standard envelope with a token                             2.02s  
+  Γ£ô POST /auth/register ΓåÆ it leaves no user behind when the role cannot be assigned                                      0.14s  
+  Γ£ô POST /auth/register ΓåÆ it rejects invalid input with a 422 error envelope                                             0.11s  
+  Γ£ô POST /auth/register ΓåÆ it rejects a duplicate email                                                                   0.17s  
+  Γ£ô POST /auth/login ΓåÆ it returns the standard envelope with a token and the user                                        0.33s  
+  Γ£ô POST /auth/login ΓåÆ it answers wrong password and unknown email identically (no account enumeration)                  0.11s  
+  Γ£ô POST /auth/login ΓåÆ it validates required fields                                                                      0.10s  
+  Γ£ô POST /auth/refresh ΓåÆ it issues a new token and revokes the old one                                                   0.13s  
+  Γ£ô POST /auth/refresh ΓåÆ it requires authentication                                                                      0.09s  
+  Γ£ô POST /auth/logout ΓåÆ it revokes the current token and returns a null data envelope                                    0.15s  
+  Γ£ô POST /auth/logout ΓåÆ it requires authentication                                                                       0.10s  
+  Γ£ô request tracing ΓåÆ it echoes the incoming X-Request-Id in both the header and the body                                0.11s  
+
+   FAIL  Tests\Feature\Api\V1\BorrowingTest
+  Γ£ô POST /borrowings ΓåÆ it checks a book out for a member                                                                 0.26s  
+  Γ£ô POST /borrowings ΓåÆ it does not let a member check books out                                                          0.18s  
+  Γ£ô POST /borrowings ΓåÆ it requires book_id and a real member                                                             0.21s  
+  Γ£ô POST /borrowings ΓåÆ it refuses the last copy to a second member                                                       0.23s  
+  Γ£ô POST /borrowings ΓåÆ it refuses a second open loan of the same book for the same member                                0.36s  
+  Γ£ô POST /borrowings ΓåÆ it enforces the active loan limit                                                                 0.36s  
+  Γ£ô POST /borrowings ΓåÆ it rejects inactive members                                                                       0.23s  
+  Γ¿» POST /borrowings ΓåÆ it replays the first response when the same Idempotency-Key is retried                            0.25s  
+  Γ£ô POST /borrowings ΓåÆ it locks the book row while checking out (regression guard for the race fix)                      0.58s  
+  Γ£ô POST /borrowings/{id}/return ΓåÆ it returns a book on time with no fine and restocks it                                0.31s  
+  Γ£ô POST /borrowings/{id}/return ΓåÆ it finalises the fine for a late return                                               0.25s  
+  Γ£ô POST /borrowings/{id}/return ΓåÆ it rejects a second return and restocks only once                                     0.23s  
+  Γ£ô POST /borrowings/{id}/return ΓåÆ it still accepts the return of a soft-deleted book                                    0.24s  
+  Γ£ô POST /borrowings/{id}/return ΓåÆ it does not let a member return a book                                                0.21s  
+  Γ¿» GET /borrowings ΓåÆ it shows members only their own loans and staff everything                                         0.21s  
+  Γ£ô GET /borrowings ΓåÆ it filters by status                                                                               0.25s  
+  Γ£ô GET /borrowings ΓåÆ it paginates with a cursor                                                                         0.26s  
+  Γ£ô GET /borrowings ΓåÆ it requires authentication                                                                         0.19s  
+
+   PASS  Tests\Feature\Api\V1\OpenApiSpecTest
+  Γ£ô it generates an OpenAPI spec that documents the auth contract                                                        0.30s  
+
+   PASS  Tests\Feature\Borrowing\BorrowingAccessTest
+  Γ£ô it rejects unauthenticated requests on every borrowing endpoint with dataset "list"                                  0.10s  
+  Γ£ô it rejects unauthenticated requests on every borrowing endpoint with dataset "checkout"                              0.10s  
+  Γ£ô it rejects unauthenticated requests on every borrowing endpoint with dataset "show"                                  0.10s  
+  Γ£ô it rejects unauthenticated requests on every borrowing endpoint with dataset "return"                                0.10s  
+  Γ£ô it applies the role matrix to list, checkout and return with dataset "owner"                                         0.19s  
+  Γ£ô it applies the role matrix to list, checkout and return with dataset "admin"                                         0.18s  
+  Γ£ô it applies the role matrix to list, checkout and return with dataset "librarian"                                     0.14s  
+  Γ£ô it applies the role matrix to list, checkout and return with dataset "member"                                        0.10s  
+  Γ£ô it lets a member view only their own borrowing                                                                       0.10s  
+  Γ£ô it lets staff view any borrowing with ('owner')                                                                      0.10s  
+  Γ£ô it lets staff view any borrowing with ('admin')                                                                      0.11s  
+  Γ£ô it lets staff view any borrowing with ('librarian')                                                                  0.09s  
+  Γ£ô it returns 404 in the standard envelope for an unknown borrowing                                                     0.08s  
+  Γ£ô it does not route non-numeric ids                                                                                    0.08s  
+
+   FAIL  Tests\Feature\Borrowing\BorrowingCheckoutTest
+  Γ£ô it checks a book out and returns the full borrowing resource                                                         0.11s  
+  Γ£ô it sets the due date to the end of the day, loan_days from now                                                       0.11s  
+  Γ£ô it lets every staff role check out with ('owner')                                                                    0.11s  
+  Γ£ô it lets every staff role check out with ('admin')                                                                    0.10s  
+  Γ£ô it lets every staff role check out with ('librarian')                                                                0.10s  
+  Γ£ô it forbids members and leaves stock untouched                                                                        0.12s  
+  Γ£ô it is authorised before it is validated, so a forbidden caller learns nothing about the rules                        0.09s  
+  Γ£ô it validates the payload with dataset "empty body"                                                                   0.08s  
+  Γ£ô it validates the payload with dataset "non-integer ids"                                                              0.09s  
+  Γ£ô it validates the payload with dataset "unknown book"                                                                 0.62s  
+  Γ£ô it rejects a soft-deleted book                                                                                       0.15s  
+  Γ£ô it rejects a user who is not a member (staff accounts cannot borrow)                                                 0.13s  
+  Γ¿» it rejects an inactive member with MEMBER_NOT_ELIGIBLE                                                               0.10s  
+  Γ£ô it answers 409 BOOK_NOT_AVAILABLE when no copy is left                                                               0.10s  
+  Γ£ô it answers 409 ALREADY_BORROWED when the member already holds this book                                              0.11s  
+  Γ£ô it allows borrowing a book again after returning it                                                                  0.13s  
+  Γ£ô it answers 409 LOAN_LIMIT_REACHED at max_active_loans                                                                0.12s  
+  Γ£ô it does not count returned loans towards the limit                                                                   0.11s  
+  Γ£ô it gives the last copy to exactly one of two members and never goes negative                                         0.11s  
+  Γ¿» it replays the original response for a retried Idempotency-Key and borrows only once                                 0.11s  
+  Γ£ô it treats a different Idempotency-Key as a new attempt                                                               0.10s  
+
+   PASS  Tests\Feature\Borrowing\BorrowingListTest
+  Γ£ô it shows staff every borrowing and a member only their own                                                           0.12s  
+  Γ£ô it never lets a member widen their scope with ?member_id=                                                            0.14s  
+  Γ£ô it lets staff filter by member and by book                                                                           0.12s  
+  Γ£ô it filters by status                                                                                                 0.12s  
+  Γ£ô it searches by book title, ISBN, member name and member email                                                        0.12s  
+  Γ£ô it treats LIKE wildcards in the search term literally                                                                0.14s  
+  Γ£ô it sorts by the requested column and direction                                                                       0.16s  
+  Γ£ô it paginates with a cursor and never repeats or skips a row                                                          0.18s  
+  Γ£ô it rejects invalid query parameters with 422 with dataset "unknown status"                                           0.15s  
+  Γ£ô it rejects invalid query parameters with 422 with dataset "unknown sort column"                                      0.20s  
+  Γ£ô it rejects invalid query parameters with 422 with dataset "unknown direction"                                        0.21s  
+  Γ£ô it rejects invalid query parameters with 422 with dataset "per_page too large"                                       0.17s  
+  Γ£ô it rejects invalid query parameters with 422 with dataset "per_page zero"                                            0.16s  
+  Γ£ô it rejects invalid query parameters with 422 with dataset "search too short"                                         0.10s  
+  Γ£ô it rejects invalid query parameters with 422 with dataset "member_id not a number"                                   0.09s  
+  Γ£ô it shapes each item with a fine block, status and role-aware _links                                                  0.17s  
+  Γ£ô it offers the return link to staff on open loans only                                                                0.15s  
+
+   PASS  Tests\Feature\Borrowing\BorrowingModelTest
+  Γ£ô it derives the status from the dates and never stores it                                                             0.12s  
+  Γ£ô it open() returns only loans that have not been returned                                                             0.12s  
+  Γ£ô it overdue() returns only open loans past their due date                                                             0.13s  
+  Γ£ô it hides the is_open helper column from serialisation                                                                0.08s  
+  Γ£ô it database refuses a second open loan of the same book to the same member                                           0.08s  
+
+   FAIL  Tests\Feature\Borrowing\BorrowingOpenApiTest
+  Γ£ô it generates a valid spec that contains the Borrowings tag and every shared schema                                   0.24s  
+  Γ£ô it documents every real borrowings route, and only real ones                                                         0.11s  
+  Γ£ô it marks exactly the authenticated routes as secured                                                                 0.08s  
+  Γ£ô it uses unique operationIds and the Borrowings tag                                                                   0.47s  
+  Γ¿» it documents the standard error responses on every operation                                                         0.15s  
+  Γ£ô it requires the Idempotency-Key header on checkout, and the route enforces the idempotency middleware                0.09s  
+  Γ£ô it documents exactly the query parameters ListBorrowingRequest accepts                                               0.08s  
+  Γ£ô it accepts every documented enum value and rejects an undocumented one                                               0.16s  
+  Γ£ô it returns exactly the fields the Borrowing schema documents                                                         0.16s  
+  Γ£ô it returns the response envelope that BorrowingResponse documents                                                    0.15s  
+  Γ£ô it returns the list meta that BorrowingListResponse documents                                                        0.12s  
+  Γ£ô it returns the ApiError envelope on 403, 409 and 422                                                                 0.12s  
+
+   PASS  Tests\Feature\Borrowing\BorrowingReturnTest
+  Γ£ô it closes the loan, restores stock and records who took it back                                                      0.16s  
+  Γ£ô it finalises the fine for a late return                                                                              0.11s  
+  Γ£ô it caps a very late fine at the configured maximum                                                                   0.10s  
+  Γ£ô it charges nothing for a return on the due date itself                                                               0.10s  
+  Γ£ô it answers 409 ALREADY_RETURNED on a second return and restocks only once                                            0.12s  
+  Γ£ô it never lets available_copies exceed total_copies                                                                   0.11s  
+  Γ£ô it still accepts the return of a book that was soft-deleted meanwhile                                                0.11s  
+  Γ£ô it forbids a member from returning, even their own loan                                                              0.11s  
+  Γ£ô it returns 404 for an unknown borrowing                                                                              0.08s  
+  Γ£ô it shows the nightly-calculated fine on an open overdue loan                                                         0.11s  
+  Γ£ô it keeps a finalised fine when the nightly job runs afterwards                                                       0.11s  
+
+   PASS  Tests\Feature\CalculateFinesCommandTest
+  Γ£ô it queues a job only for open, overdue loans                                                                         0.12s  
+  Γ£ô it splits work into chunks                                                                                           0.11s  
+  Γ£ô it updates fines and is idempotent when run twice                                                                    0.10s  
+  Γ£ô it caps the fine at the configured maximum                                                                           0.08s  
+  Γ£ô it never overwrites the final fine of a loan returned in the meantime                                                0.09s  
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  
+   FAILED  Tests\Feature\Api\V1\BorrowingTest > `POST /borrowings` ΓåÆ it replays the first response when the same IdempotencyΓÇª   
+  Failed asserting that null is identical to 6.
+
+  at tests\Feature\Api\V1\BorrowingTest.php:159
+    155Γûò         $first = $this->postJson('/api/v1/borrowings', $payload, $headers);
+    156Γûò         $retry = $this->postJson('/api/v1/borrowings', $payload, $headers);
+    157Γûò 
+    158Γûò         expect($first->status())->toBe(201)
+  Γ₧£ 159Γûò             ->and($retry->json('data.id'))->toBe($first->json('data.id'))
+    160Γûò             ->and(Borrowing::count())->toBe(1)
+    161Γûò             ->and($book->refresh()->available_copies)->toBe(2);
+    162Γûò     });
+    163Γûò
+
+  1   tests\Feature\Api\V1\BorrowingTest.php:159
+
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  
+   FAILED  Tests\Feature\Api\V1\BorrowingTest > `GET /borrowings` ΓåÆ it shows members only their own loans and staff everythiΓÇª   
+  Failed to assert that the response count matched the expected 0
+Failed asserting that actual size 1 matches expected size 0.
+
+  at tests\Feature\Api\V1\BorrowingTest.php:264
+    260Γûò             ->assertJsonCount(1, 'data')
+    261Γûò             ->assertJsonPath('data.0.id', $aliceLoan->id);
+    262Γûò 
+    263Γûò         // ?member_id= cannot widen a member's scope.
+  Γ₧£ 264Γûò         $this->getJson('/api/v1/borrowings?member_id='.$bob->id)->assertOk()->assertJsonCount(0, 'data');
+    265Γûò         $this->getJson("/api/v1/borrowings/{$bobLoan->id}")->assertForbidden();
+    266Γûò         $this->getJson("/api/v1/borrowings/{$aliceLoan->id}")->assertOk();
+    267Γûò 
+    268Γûò         Sanctum::actingAs(makeUserWithRole('librarian'));
+
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  
+   FAILED  Tests\Feature\Borrowing\BorrowingCheckoutTest > it rejects an inactive member with MEMBER_NOT_ELIGIBLE               
+  Expected response status code [422] but received 201.
+Failed asserting that 201 is identical to 422.
+
+  at tests\Feature\Borrowing\BorrowingCheckoutTest.php:112
+    108Γûò     $book = bookWithCopies();
+    109Γûò     $member = memberUser(['is_active' => false]);
+    110Γûò 
+    111Γûò     postCheckout($this, $book->id, $member->id)
+  Γ₧£ 112Γûò         ->assertUnprocessable()
+    113Γûò         ->assertJsonStructure(ERROR_ENVELOPE)
+    114Γûò         ->assertJsonPath('error_code', 'MEMBER_NOT_ELIGIBLE');
+    115Γûò 
+    116Γûò     expect(Borrowing::count())->toBe(0)->and($book->fresh()->available_copies)->toBe(1);
+
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  
+   FAILED  Tests\Feature\Borrowing\BorrowingCheckoutTest > it replays the original response for a retried Idempotency-Key anΓÇª   
+  Failed asserting that 409 is identical to 201.
+
+  at tests\Feature\Borrowing\BorrowingCheckoutTest.php:185
+    181Γûò 
+    182Γûò     $first = postCheckout($this, $book->id, $member->id, $key)->assertCreated();
+    183Γûò     $second = postCheckout($this, $book->id, $member->id, $key);
+    184Γûò 
+  Γ₧£ 185Γûò     expect($second->status())->toBe(201)
+    186Γûò         ->and($second->json('data.id'))->toBe($first->json('data.id'))
+    187Γûò         ->and(Borrowing::count())->toBe(1)
+    188Γûò         ->and($book->fresh()->available_copies)->toBe(2);
+    189Γûò });
+
+  1   tests\Feature\Borrowing\BorrowingCheckoutTest.php:185
+
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  
+   FAILED  Tests\Feature\Borrowing\BorrowingOpenApiTest > it documents the standard error responses on every operation          
+  Failed asserting that an array contains '401'.
+
+  at tests\Feature\Borrowing\BorrowingOpenApiTest.php:113
+    109Γûò });
+    110Γûò 
+    111Γûò it('documents the standard error responses on every operation', function (): void {
+    112Γûò     foreach (documentedBorrowingOperations() as $key => $operation) {
+  Γ₧£ 113Γûò         expect(array_keys($operation['responses']))->toContain('401', '429');
+    114Γûò     }
+    115Γûò 
+    116Γûò     $ops = documentedBorrowingOperations();
+    117Γûò     expect(array_keys($ops['POST /borrowings']['responses']))->toContain('201', '403', '409', '422')
+
+  1   tests\Feature\Borrowing\BorrowingOpenApiTest.php:113
+
+
+  Tests:    5 failed, 120 passed (684 assertions)
+  Duration: 20.00s
+
